@@ -8,7 +8,7 @@ namespace CollegeManagementSystem
     public class BaseForm : Form
     {
         
-        protected SqlConnection con = new SqlConnection(@"Data Source=DESKTOP-1M896PO\SQLEXPRESS;Initial Catalog=CollegeDB;Integrated Security=True");
+        protected SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["CollegeManagementSystem.Properties.Settings.CollegeDBConnectionString"].ConnectionString);
 
         
 
