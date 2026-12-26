@@ -1,4 +1,4 @@
-# [![College Management System CI](https://github.com/HadiMch/College-Management-System/actions/workflows/dotnet-framework.yml/badge.svg?branch=main)](https://github.com/HadiMch/College-Management-System/actions/workflows/dotnet-framework.yml)
+[![College Management System CI](https://github.com/HadiMch/College-Management-System/actions/workflows/dotnet-framework.yml/badge.svg?branch=main)](https://github.com/HadiMch/College-Management-System)
 
 # College Management System
 
