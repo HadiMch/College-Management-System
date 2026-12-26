@@ -1,6 +1,7 @@
 create table tbLogin(
 username varchar(50) primary key,
-password varchar(255) not null -- Store a salted password hash, never plaintext,
+-- Store a salted password hash, never plaintext.
+password varchar(255) not null,
 role varchar(50)
 )
 
