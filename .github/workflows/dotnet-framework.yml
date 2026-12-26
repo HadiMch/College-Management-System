@@ -1,0 +1,36 @@
+name: College Management System CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate legacy .NET Framework project
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Validate project and solution XML
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content "SRCs-and-DataSets/CollegeManagementSystem.csproj"
+          [xml]$config = Get-Content "SRCs-and-DataSets/App.config"
+          if (-not (Test-Path "sln-file/CollegeManagementSystem.sln")) {
+            throw "Visual Studio solution is missing."
+          }
+          if (-not $project.Project -or -not $config.configuration) {
+            throw "Project or application configuration XML is invalid."
+          }
+          Write-Host "Project and application configuration XML are valid."
+
+      - name: Build solution
+        shell: pwsh
+        run: |
+          msbuild "sln-file/CollegeManagementSystem.sln" /m /p:Configuration=Release /verbosity:minimal
