@@ -51,3 +51,10 @@ jobs:
         shell: pwsh
         run: |
           msbuild "sln-file/CollegeManagementSystem.sln" /m /p:Configuration=Release /verbosity:minimal
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: college-management-system-windows-release-build
+          path: SRCs-and-DataSets/bin/Release/
+          if-no-files-found: error
