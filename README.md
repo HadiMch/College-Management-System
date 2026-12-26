@@ -1,3 +1,5 @@
+# [![College Management System CI](https://github.com/HadiMch/College-Management-System/actions/workflows/dotnet-framework.yml/badge.svg?branch=main)](https://github.com/HadiMch/College-Management-System/actions/workflows/dotnet-framework.yml)
+
 # College Management System
 
 A C# Windows Forms desktop application for basic college administration workflows.
@@ -29,7 +31,7 @@ A C# Windows Forms desktop application for basic college administration workflow
    - `COLLEGE_ADMIN_PASSWORD`
 6. Build and run the Windows Forms project.
 
-The application no longer contains a hard-coded default administrator username or password. If the environment variables are missing, login is refused.
+The application no longer contains a hard-coded default administrator username or password. If the environment variables are missing, login is refused. Database access is configured through the named connection string in `App.config`; update it for your own SQL Server instance. No developer-machine hostname is embedded in the source.
 
 ## Security and Limitations
 
