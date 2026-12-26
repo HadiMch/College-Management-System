@@ -37,7 +37,7 @@ jobs:
       - name: Register .NET Framework 4.5 reference assemblies
         shell: pwsh
         run: |
-          $packageRoot = "packages/Microsoft.NETFramework.ReferenceAssemblies.net45/build"
+          $packageRoot = "packages/Microsoft.NETFramework.ReferenceAssemblies.net45.1.0.3/build"
           $referenceSource = Join-Path $packageRoot ".NETFramework/v4.5"
           if (-not (Test-Path (Join-Path $referenceSource "RedistList/FrameworkList.xml"))) {
             Get-ChildItem $packageRoot -Recurse -Depth 4 | Select-Object -ExpandProperty FullName
