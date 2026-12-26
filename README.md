@@ -1,6 +1,6 @@
 # College Management System
 
-A desktop application developed with C# Windows Forms to support common college administration workflows.
+A C# Windows Forms desktop application for basic college administration workflows.
 
 ## Features
 
@@ -9,31 +9,38 @@ A desktop application developed with C# Windows Forms to support common college 
 - Department management
 - Teacher information management
 - Fee deposit management
-- SQL Server database integration
+- SQL Server database scripts and typed datasets
 
 ## Technology
 
 - C#
-- .NET Framework / Windows Forms
+- .NET Framework 4.5 / Windows Forms
 - SQL Server
 - Visual Studio
 
-## Project Structure
-
-- `SRCs-and-DataSets/` — application source, forms, datasets and SQL script
-- `assests/` — interface image assets
-- `DataBase/` — database files
-- `README.md` — project documentation
-
 ## Run Locally
 
-1. Open the solution or project in Visual Studio.
-2. Ensure the required .NET Framework developer tools are installed.
-3. Set up SQL Server and inspect the supplied SQL script/database.
-4. Configure the connection string in `App.config` for your local environment.
-5. Build and run the application.
+1. Open `sln-file/CollegeManagementSystem.sln` in Visual Studio with the .NET Framework 4.5 developer tools installed.
+2. Install SQL Server Express and create the `CollegeDB` database.
+3. Review and run `SRCs-and-DataSets/SQLQuery1.sql` to create the sample tables.
+4. Update the local connection string in `SRCs-and-DataSets/App.config` for your SQL Server instance.
+5. Configure the administrator login before launching the app by setting:
+   - `COLLEGE_ADMIN_USERNAME`
+   - `COLLEGE_ADMIN_PASSWORD`
+6. Build and run the Windows Forms project.
 
-> This is an academic desktop project. Review database files and local configuration before sharing or deploying.
+The application no longer contains a hard-coded default administrator username or password. If the environment variables are missing, login is refused.
+
+## Security and Limitations
+
+This is an academic desktop prototype, not a production-ready student information system. The current administrator check uses local environment variables and is not a replacement for a managed identity provider, role-based authorization, or secure credential provisioning. The SQL login schema uses a `VARCHAR(255)` password field intended for salted password hashes; never store plaintext passwords. Review authorization, input validation, audit logging, backups, and privacy controls before any real institutional use.
+
+## Project Structure
+
+- `SRCs-and-DataSets/` — Windows Forms source, datasets, configuration and SQL script
+- `DataBase/` — database-related project files
+- `assests/` — UI image assets
+- `sln-file/` — Visual Studio solution
 
 ## Author
 
