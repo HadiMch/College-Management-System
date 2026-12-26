@@ -24,6 +24,10 @@ A C# Windows Forms desktop application for basic college administration workflow
 
 GitHub Actions validates the Visual Studio solution and project configuration, installs the .NET Framework 4.5 reference assemblies on a Windows runner, and builds the Release solution with MSBuild. The latest recorded workflow run (#18) passed. This confirms compilation; database connectivity and full Windows desktop runtime behavior still require local verification.
 
+## CI build artifact
+
+Successful GitHub Actions runs publish the Windows Release output as the `college-management-system-windows-release-build` artifact. It is a .NET Framework 4.5 desktop build and still requires a configured SQL Server database and local administrator credentials.
+
 ## Run Locally
 
 1. Open `sln-file/CollegeManagementSystem.sln` in Visual Studio with the .NET Framework 4.5 developer tools installed.
