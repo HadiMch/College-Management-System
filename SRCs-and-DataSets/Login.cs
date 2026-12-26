@@ -64,12 +64,6 @@ namespace CollegeManagementSystem
                     txtPassword.Text = "";
                 }
             }
-            else
-            {
-                MessageBox.Show("Wrong username or password");
-                txtUsername.Text = "";
-                txtPassword.Text = "";
-            }
         }
 
         private void Login_Load(object sender, EventArgs e)
