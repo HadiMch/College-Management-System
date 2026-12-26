@@ -1,53 +1,40 @@
-# 🎓 College Management System (Windows Forms Application)
+# College Management System
 
-A desktop-based College Management System built with **C# (.NET WinForms)**. This system helps manage student records, departments, fee payments, teachers, and administrative dashboards.
+A desktop application developed with C# Windows Forms to support common college administration workflows.
 
----
+## Features
 
-## 🛠️ Technologies Used
+- Administrative dashboard and navigation
+- Student record management
+- Department management
+- Teacher information management
+- Fee deposit management
+- SQL Server database integration
 
-- **C#** – Windows Forms (WinForms)
-- **.NET Framework**
-- **SQL Server** – For data storage (`SQLQuery1.sql`)
-- **Visual Studio** – Project and Designer files
+## Technology
 
----
+- C#
+- .NET Framework / Windows Forms
+- SQL Server
+- Visual Studio
 
-## 📁 Project Structure
+## Project Structure
 
-- `Dashboard.cs`, `Login.cs`, `Form1.cs` – Main forms and interface logic
-- `frmStudents.cs`, `frmDepartments.cs`, `frmFeesDeposite.cs`, `Teacher.cs` – Entity-specific forms
-- `CollegeDataSet.xsd` – Typed dataset and database schema
-- `App.config` – Connection strings and configuration
-- `SQLQuery1.sql` – SQL script for database structure
-- `bin/`, `obj/`, `Resources/`, `Properties/` – Auto-generated folders by Visual Studio
+- `SRCs-and-DataSets/` — application source, forms, datasets and SQL script
+- `assests/` — interface image assets
+- `DataBase/` — database files
+- `README.md` — project documentation
 
----
+## Run Locally
 
-## 🚀 Features
+1. Open the solution or project in Visual Studio.
+2. Ensure the required .NET Framework developer tools are installed.
+3. Set up SQL Server and inspect the supplied SQL script/database.
+4. Configure the connection string in `App.config` for your local environment.
+5. Build and run the application.
 
-- Admin dashboard with form navigation
-- Manage students, departments, and teachers
-- Add and update fee deposits
-- Login system (basic)
-- Visual Studio Designer integration
+> This is an academic desktop project. Review database files and local configuration before sharing or deploying.
 
----
+## Author
 
-## 🧪 How to Run
-
-1. Open the solution (`.csproj`) file in **Visual Studio**.
-2. Restore any required NuGet packages if prompted.
-3. Ensure your SQL Server is running and import `SQLQuery1.sql` into your database.
-4. Update the **connection string** in `App.config`.
-5. Run the application.
-
----
-
-## 📄 License
-
-This project is for educational purposes. Feel free to use, fork, or extend it.
-
-## 👨‍💻 Author
-
-Hadi Mcheimech– Built as part of a .NET WinForms learning or academic project.
+**Hadi Mcheimech** — [GitHub](https://github.com/HadiMch) · [LinkedIn](https://www.linkedin.com/in/hadi-mcheimech-a23791309)
