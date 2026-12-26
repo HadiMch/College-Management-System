@@ -20,6 +20,10 @@ A C# Windows Forms desktop application for basic college administration workflow
 - SQL Server
 - Visual Studio
 
+## Verification
+
+GitHub Actions validates the Visual Studio solution and project configuration, installs the .NET Framework 4.5 reference assemblies on a Windows runner, and builds the Release solution with MSBuild. The latest recorded workflow run (#18) passed. This confirms compilation; database connectivity and full Windows desktop runtime behavior still require local verification.
+
 ## Run Locally
 
 1. Open `sln-file/CollegeManagementSystem.sln` in Visual Studio with the .NET Framework 4.5 developer tools installed.
