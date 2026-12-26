@@ -1,90 +1,69 @@
-create table tbLogin(
-username varchar(50) primary key,
--- Store a salted password hash, never plaintext.
-password varchar(255) not null,
-role varchar(50)
-)
+-- College Management System database schema
+-- Run once against a new SQL Server database named CollegeDB.
+-- Password values must be salted password hashes, never plaintext.
 
-create table tblDepartment(
-DepID int identity(1,1) primary key,
-DeptName varchar(50),
-DeptDesc varchar(200),
-DeptDuration int
-)
+CREATE TABLE tbLogin (
+    username VARCHAR(50) NOT NULL PRIMARY KEY,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NULL
+);
+GO
 
-create table tblFees(
-FID int identity(1,1) primary key,
-StdID int,
-Stdname varchar(50),
-Fdate date,
-Amount int
-)
+CREATE TABLE tblDepartment (
+    DepID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    DeptName VARCHAR(50) NOT NULL,
+    DeptDesc VARCHAR(200) NULL,
+    DeptDuration INT NULL
+);
+GO
 
-create table tblStudent(
-StdID int identity(1,1) primary key,
-Stdname varchar(50),
-StdGender varchar(50),
-StdDOB date,
-StdPhone varchar(50),
-StdDept varchar(50),
-StdFees int
-)
+CREATE TABLE tblStudent (
+    StdID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    Stdname VARCHAR(50) NOT NULL,
+    StdGender VARCHAR(50) NULL,
+    StdDOB DATE NULL,
+    StdPhone VARCHAR(50) NULL,
+    StdDept INT NULL,
+    StdFees INT NULL
+);
+GO
 
-create table tblTeacher(
-TID int identity(1,1) primary key,
-Tname varchar(50),
-TGender varchar(50),
-TDOB date,
-TPhone varchar(50),
-TDept varchar(50),
-TAddress varchar(200)
-)
+CREATE TABLE tblTeacher (
+    TID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    Tname VARCHAR(50) NOT NULL,
+    TGender VARCHAR(50) NULL,
+    TDOB DATE NULL,
+    TPhone VARCHAR(50) NULL,
+    TDept INT NULL,
+    TAddress VARCHAR(200) NULL
+);
+GO
 
+CREATE TABLE tblFees (
+    FID INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    StdID INT NOT NULL,
+    Stdname VARCHAR(50) NULL,
+    Fdate DATE NULL,
+    Amount INT NULL
+);
+GO
 
-insert into  tblDepartment(DeptName, DeptDesc, DeptDuration)
-values('CS','Computer Science',3),
-('Civil', 'Civil',4)
-
-select * from tblDepartment
-
-
-
-
--- Add FK from tblStudent to tblDepartment
 ALTER TABLE tblStudent
 ADD CONSTRAINT FK_Student_Department
 FOREIGN KEY (StdDept) REFERENCES tblDepartment(DepID);
+GO
 
--- Add FK from tblTeacher to tblDepartment
 ALTER TABLE tblTeacher
 ADD CONSTRAINT FK_Teacher_Department
 FOREIGN KEY (TDept) REFERENCES tblDepartment(DepID);
-
--- Add FK from tblFees to tblStudent
-ALTER TABLE tblFees
-ADD CONSTRAINT FK_Fees_Student
-FOREIGN KEY (StdID) REFERENCES tblStudent(StdID);
-
-
-
-
-ALTER TABLE tblStudent
-ALTER COLUMN StdDept INT;
-
-ALTER TABLE tblTeacher
-ALTER COLUMN TDept INT;
-
-
-
-SELECT name
-FROM sys.foreign_keys
-WHERE parent_object_id = OBJECT_ID('tblFees');
-
-ALTER TABLE tblFees
-DROP CONSTRAINT FK_Fees_Student;
+GO
 
 ALTER TABLE tblFees
 ADD CONSTRAINT FK_Fees_Student
 FOREIGN KEY (StdID) REFERENCES tblStudent(StdID);
+GO
 
-SELECT * FROM tblDepartment;
+INSERT INTO tblDepartment (DeptName, DeptDesc, DeptDuration)
+VALUES ('CS', 'Computer Science', 3),
+       ('Civil', 'Civil Engineering', 4);
+GO
